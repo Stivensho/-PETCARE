@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PETCARE | Servicios para mascotas</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🐾 PETCARE</a>
+  <nav>
+    <button data-view="owner">Propietario</button>
+    <button data-view="provider">Proveedor</button>
+    <button data-view="admin">Administrador</button>
+  </nav>
+  <span class="tag">MVP académico</span>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <p class="eyebrow">CUIDADO PARA TU MEJOR AMIGO</p>
+    <h1>Encuentra servicios para tu mascota en un solo lugar.</h1>
+    <p>Consulta alternativas, compara información y envía una solicitud.</p>
+    <label>Tu nombre
+      <input id="ownerName" placeholder="Escribe tu nombre" value="María">
+    </label>
+  </section>
+
+  <section id="ownerView" class="view">
+    <h2>¿Qué servicio necesitas?</h2>
+    <div class="service-options">
+      <button class="service active" data-service="Consulta veterinaria">🩺 Consulta veterinaria</button>
+      <button class="service" data-service="Peluquería">✂️ Peluquería</button>
+      <button class="service" data-service="Paseos">🐕 Paseos</button>
+    </div>
+    <div class="toolbar">
+      <input id="searchText" placeholder="Buscar por proveedor o zona">
+      <button id="searchButton" class="primary">Buscar proveedores</button>
+    </div>
+    <div id="providers" class="cards"></div>
+    <section class="panel">
+      <h2>Enviar solicitud</h2>
+      <form id="requestForm">
+        <label>Proveedor
+          <select id="providerId" required></select>
+        </label>
+        <label>Nombre de la mascota
+          <input id="petName" required placeholder="Ej. Luna">
+        </label>
+        <label>Fecha
+          <input id="date" type="date" required>
+        </label>
+        <label>Franja horaria
+          <select id="timeSlot">
+            <option>08:00 - 10:00</option><option>10:00 - 12:00</option>
+            <option>13:00 - 15:00</option><option>15:00 - 17:00</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Enviar solicitud</button>
+      </form>
+      <p class="notice">La solicitud queda en estado Pendiente. No representa una reserva confirmada.</p>
+      <p id="requestMessage" role="status"></p>
+    </section>
+    <section class="panel">
+      <div class="row"><h2>Mis solicitudes</h2><button id="refreshRequests">Actualizar</button></div>
+      <div id="myRequests"></div>
+    </section>
+  </section>
+
+  <section id="providerView" class="view hidden">
+    <h2>Panel del proveedor</h2>
+    <p>Revisa las solicitudes recibidas y responde cada una.</p>
+    <div id="providerRequests"></div>
+  </section>
+
+  <section id="adminView" class="view hidden">
+    <h2>Gestión de proveedores</h2>
+    <p>Aprueba, suspende o reactiva los perfiles de proveedores.</p>
+    <div id="adminProviders"></div>
+  </section>
+</main>
+<footer>PETCARE · Proyecto académico de Ingeniería de Software</footer>
+<script src="/app.js"></script>
+</body>
+</html>
