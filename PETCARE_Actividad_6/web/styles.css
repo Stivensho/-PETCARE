@@ -43,7 +43,7 @@ label,.label{display:grid;gap:8px;font-weight:700;font-size:14px;margin-bottom:1
 .rating{color:#8e6914;font-size:14px;font-weight:700}
 .profile{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}.profile h1{font-size:32px;margin:8px 0}.price{font:800 26px 'Manrope',Arial,sans-serif;margin-bottom:10px}
 .request-grid{display:grid;grid-template-columns:1fr 350px;gap:30px;align-items:start}.summary{position:sticky;top:100px;margin-top:0}.summary-item{margin-bottom:18px}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slots button{min-height:54px;background:var(--mint-50);border:1px solid var(--mint-200);border-radius:10px;font-weight:700;color:var(--mint-700)}.slots button.selected{background:var(--mint-600);border-color:var(--mint-600);color:white}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.slots button{min-height:54px;background:var(--mint-50);border:1px solid var(--mint-200);border-radius:10px;font-weight:700;color:var(--mint-700)}.slots button.selected{background:var(--mint-600);border-color:var(--mint-600);color:white}
 .notice{padding:13px;background:#fff9e8;color:#846313;border-radius:11px;font-size:13px}.error{color:#a04942}
 .receipt{max-width:700px;text-align:center}.receipt h1{font-size:40px}.receipt .card{text-align:left}
 .success-icon{width:76px;height:76px;background:var(--mint-100);color:var(--mint-700);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}

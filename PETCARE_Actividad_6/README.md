@@ -5,6 +5,19 @@ Implementación académica de un MVP web con Java 17 y programación orientada a
 - JDK 17 o superior.
 - Navegador web actualizado.
 
+## Descarga
+```bash
+git clone https://github.com/Stivensho/-PETCARE.git
+cd ./-PETCARE/PETCARE_Actividad_6
+```
+Todos los comandos se ejecutan dentro de la carpeta `PETCARE_Actividad_6` (donde están `src`, `test` y `web`).
+
+## Pruebas automatizadas
+```bash
+javac --add-modules jdk.httpserver -d out src/petcare/*.java test/petcare/*.java
+java --add-modules jdk.httpserver -cp out petcare.PetcareServiceTest
+```
+
 ## Ejecución
 Desde la carpeta raíz del proyecto:
 
@@ -28,6 +41,7 @@ Para usar otro puerto:
 
 ## Estructura
 - `src/petcare`: clases de dominio, repositorio, servicio y servidor HTTP.
+- `test/petcare`: pruebas automatizadas.
 - `web`: interfaz HTML, estilos CSS y JavaScript.
 
 ## Alcance y limitaciones

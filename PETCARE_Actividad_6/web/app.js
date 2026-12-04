@@ -18,11 +18,11 @@ document.querySelectorAll("[data-icon]").forEach(el => {
   el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[el.dataset.icon]}</svg>`;
 });
 
-const SLOTS = ["08:00", "09:00", "10:30", "11:30", "14:00", "15:30"];
+const SLOTS = ["08:00 - 10:00", "10:00 - 12:00", "13:00 - 15:00", "15:00 - 17:00"];
 let ownerName = "";
 let selectedService = "Consulta veterinaria";
 let selectedProvider = null;
-let selectedSlot = "10:30";
+let selectedSlot = SLOTS[0];
 let requestTab = "all";
 let providers = [];
 
