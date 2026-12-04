@@ -7,7 +7,9 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,8 +49,8 @@ public class PetcareHttpHandler implements HttpHandler {
                 Map<String, String> form = body(exchange);
                 ServiceRequest request = service.createRequest(
                         form.get("owner"), form.get("petName"),
-                        Integer.parseInt(form.getOrDefault("providerId", "0")),
-                        java.time.LocalDate.parse(form.get("date")),
+                        parseProviderId(form.get("providerId")),
+                        parseDate(form.get("date")),
                         form.get("timeSlot"));
                 sendJson(exchange, 201, requestJson(request));
             } else if (method.equals("POST") && path.matches("/api/requests/\\d+/status")) {
@@ -68,6 +70,26 @@ public class PetcareHttpHandler implements HttpHandler {
             sendJson(exchange, 400, "{\"error\":\"" + escape(ex.getMessage()) + "\"}");
         } catch (Exception ex) {
             sendJson(exchange, 500, "{\"error\":\"Ocurrió un error interno.\"}");
+        }
+    }
+
+    /** Convierte el texto recibido en fecha; devuelve null si viene vacío para que el servicio lo valide. */
+    private LocalDate parseDate(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        try {
+            return LocalDate.parse(raw.trim());
+        } catch (DateTimeParseException ex) {
+            throw new IllegalArgumentException("La fecha no tiene un formato válido (AAAA-MM-DD).");
+        }
+    }
+
+    /** Convierte el identificador del proveedor; 0 indica "no seleccionado". */
+    private int parseProviderId(String raw) {
+        if (raw == null || raw.isBlank()) return 0;
+        try {
+            return Integer.parseInt(raw.trim());
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException("Seleccione un proveedor válido.");
         }
     }
 
@@ -156,7 +178,18 @@ public class PetcareHttpHandler implements HttpHandler {
 
     private String escape(String value) {
         if (value == null) return "";
-        return value.replace("\\", "\\\\").replace("\"", "\\\"")
-                .replace("\n", " ").replace("\r", " ");
+        StringBuilder out = new StringBuilder();
+        for (char c : value.toCharArray()) {
+            switch (c) {
+                case '\\' -> out.append("\\\\");
+                case '"' -> out.append("\\\"");
+                case '\n', '\r', '\t' -> out.append(' ');
+                default -> {
+                    if (c < 0x20) out.append(' ');
+                    else out.append(c);
+                }
+            }
+        }
+        return out.toString();
     }
 }
