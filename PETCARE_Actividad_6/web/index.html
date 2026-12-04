@@ -4,83 +4,143 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PETCARE | Servicios para mascotas</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/">🐾 PETCARE</a>
+  <button class="brand" data-view="home"><span class="brand-mark" data-icon="pet"></span>PETCARE</button>
   <nav>
-    <button data-view="owner">Propietario</button>
-    <button data-view="provider">Proveedor</button>
-    <button data-view="admin">Administrador</button>
+    <button data-view="home">Inicio</button>
+    <button data-view="requests">Mis solicitudes</button>
+    <button data-view="provider">Soy proveedor</button>
   </nav>
-  <span class="tag">MVP académico</span>
+  <button class="user-button" data-view="admin" title="Vista administrador">
+    <span><b id="userLabel">Invitado</b><small>Propietari@</small></span>
+    <span class="avatar" id="avatar">PC</span>
+  </button>
 </header>
 
-<main class="container">
-  <section class="hero">
-    <p class="eyebrow">CUIDADO PARA TU MEJOR AMIGO</p>
-    <h1>Encuentra servicios para tu mascota en un solo lugar.</h1>
-    <p>Consulta alternativas, compara información y envía una solicitud.</p>
-    <label>Tu nombre
-      <input id="ownerName" placeholder="Escribe tu nombre" value="María">
-    </label>
+<main>
+  <section id="homeView" class="view">
+    <div class="hero">
+      <div class="hero-text">
+        <div id="nameForm">
+          <p class="eyebrow">BIENVENIDO A PETCARE</p>
+          <h1>¿Cómo te llamas?</h1>
+          <p class="lead">Queremos brindarte una atención más cercana y personalizada.</p>
+          <form class="name-entry" id="ownerForm">
+            <input id="ownerName" aria-label="Tu nombre" placeholder="Escribe tu nombre" maxlength="60">
+            <button class="btn primary" type="submit">Continuar <span data-icon="arrow"></span></button>
+          </form>
+        </div>
+        <div id="greeting" class="hidden">
+          <p class="eyebrow" id="hello"></p>
+          <h1 id="question"></h1>
+          <p class="lead">Elige un servicio y encontraremos la mejor opción para ti.</p>
+          <button class="link underline" id="changeName">Cambiar nombre</button>
+        </div>
+      </div>
+      <div class="hero-pets"><span data-icon="pet"></span><span data-icon="pet"></span></div>
+    </div>
+    <div class="content service-section">
+      <div class="section-title">
+        <div><p class="eyebrow">EXPLORA SERVICIOS</p><h2>Todo su cuidado, en un solo lugar</h2></div>
+        <p class="muted">Proveedores revisados y listos para ayudarte.</p>
+      </div>
+      <div class="service-grid">
+        <button class="service-card" data-service="Consulta veterinaria"><span class="service-icon" data-icon="plus"></span><b>Consulta veterinaria</b><small>Atención general y orientación profesional</small><span class="round-arrow" data-icon="arrow"></span></button>
+        <button class="service-card" data-service="Peluquería"><span class="service-icon" data-icon="spark"></span><b>Peluquería</b><small>Baño, corte y cuidado para tu mascota</small><span class="round-arrow" data-icon="arrow"></span></button>
+        <button class="service-card" data-service="Paseos"><span class="service-icon" data-icon="route"></span><b>Paseos</b><small>Actividad y compañía cerca de casa</small><span class="round-arrow" data-icon="arrow"></span></button>
+      </div>
+      <div class="trust-strip">
+        <div><span data-icon="check"></span><p><b>Proveedores revisados</b><small>Perfiles aprobados por PETCARE</small></p></div>
+        <div><span data-icon="calendar"></span><p><b>Solicitudes simples</b><small>Coordina sin pagos anticipados</small></p></div>
+        <div><span data-icon="pin"></span><p><b>Locales en Bogotá</b><small>Encuentra opciones cercanas</small></p></div>
+      </div>
+    </div>
   </section>
 
-  <section id="ownerView" class="view">
-    <h2>¿Qué servicio necesitas?</h2>
-    <div class="service-options">
-      <button class="service active" data-service="Consulta veterinaria">🩺 Consulta veterinaria</button>
-      <button class="service" data-service="Peluquería">✂️ Peluquería</button>
-      <button class="service" data-service="Paseos">🐕 Paseos</button>
+  <section id="providersView" class="view content page hidden">
+    <button class="link back" data-view="home">‹ Volver a servicios</button>
+    <div class="page-heading">
+      <div><p class="eyebrow" id="serviceLabel"></p><h1>Proveedores disponibles</h1><p class="lead">Compara opciones y elige la que mejor se adapte a ti.</p></div>
+      <input id="searchText" class="search" placeholder="Buscar por nombre o zona" aria-label="Buscar por nombre o zona">
     </div>
-    <div class="toolbar">
-      <input id="searchText" placeholder="Buscar por proveedor o zona">
-      <button id="searchButton" class="primary">Buscar proveedores</button>
+    <div class="listing">
+      <aside class="card filters">
+        <div class="row"><b>Filtros</b><button class="link" id="clearFilters">Limpiar</button></div>
+        <label>Precio máximo<input id="maxPrice" inputmode="numeric" placeholder="$80.000"></label>
+        <label>Ubicación<select id="zone"><option value="">Toda Bogotá</option><option>Chapinero</option><option>Teusaquillo</option><option>Barrios Unidos</option></select></label>
+        <label>Orden<select id="order"><option value="rating">Mejor valorados</option><option value="price">Menor precio</option></select></label>
+      </aside>
+      <div><p><b id="resultCount"></b></p><div id="providers"></div></div>
     </div>
-    <div id="providers" class="cards"></div>
-    <section class="panel">
-      <h2>Enviar solicitud</h2>
-      <form id="requestForm">
-        <label>Proveedor
-          <select id="providerId" required></select>
-        </label>
-        <label>Nombre de la mascota
-          <input id="petName" required placeholder="Ej. Luna">
-        </label>
-        <label>Fecha
-          <input id="date" type="date" required>
-        </label>
-        <label>Franja horaria
-          <select id="timeSlot">
-            <option>08:00 - 10:00</option><option>10:00 - 12:00</option>
-            <option>13:00 - 15:00</option><option>15:00 - 17:00</option>
-          </select>
-        </label>
-        <button class="primary" type="submit">Enviar solicitud</button>
-      </form>
-      <p class="notice">La solicitud queda en estado Pendiente. No representa una reserva confirmada.</p>
-      <p id="requestMessage" role="status"></p>
-    </section>
-    <section class="panel">
-      <div class="row"><h2>Mis solicitudes</h2><button id="refreshRequests">Actualizar</button></div>
-      <div id="myRequests"></div>
-    </section>
   </section>
 
-  <section id="providerView" class="view hidden">
-    <h2>Panel del proveedor</h2>
-    <p>Revisa las solicitudes recibidas y responde cada una.</p>
+  <section id="detailView" class="view content narrow page hidden">
+    <button class="link back" data-view="providers">‹ Volver a resultados</button>
+    <div id="detail"></div>
+  </section>
+
+  <section id="requestView" class="view content narrow page hidden">
+    <button class="link back" data-view="detail">‹ Volver al perfil</button>
+    <p class="eyebrow">SOLICITUD DE SERVICIO</p>
+    <h1>Agenda tu servicio</h1>
+    <p class="muted">Elige una fecha y una franja. El proveedor deberá confirmar tu solicitud.</p>
+    <form id="requestForm" class="request-grid">
+      <div>
+        <div class="card">
+          <h3>1. ¿Cuándo quieres ir?</h3>
+          <label>Fecha<input id="date" type="date" required></label>
+          <p class="label">Franja horaria</p>
+          <div id="slots" class="slots"></div>
+        </div>
+        <div class="card">
+          <h3>2. Cuéntanos sobre tu mascota</h3>
+          <label>Tu nombre<input id="requestOwner" required maxlength="60"></label>
+          <label>Nombre de la mascota<input id="petName" required placeholder="Ej. Milo" maxlength="60"></label>
+        </div>
+      </div>
+      <aside class="card summary">
+        <p class="eyebrow">RESUMEN</p>
+        <div id="summary"></div>
+        <p class="notice">Este valor puede variar. Confírmalo directamente con el proveedor.</p>
+        <button class="btn primary full" type="submit">Enviar solicitud</button>
+        <p id="requestMessage" class="error" role="alert"></p>
+      </aside>
+    </form>
+  </section>
+
+  <section id="receiptView" class="view content receipt page hidden">
+    <div class="success-icon" data-icon="check"></div>
+    <p class="eyebrow">SOLICITUD ENVIADA</p>
+    <h1>Tu solicitud está pendiente</h1>
+    <p class="muted" id="receiptText"></p>
+    <p class="notice">Aún no está confirmada. Solo quedará confirmada cuando el proveedor la acepte.</p>
+    <div id="receipt"></div>
+    <div class="actions center"><button class="btn primary" data-view="requests">Ver mis solicitudes</button><button class="btn" data-view="home">Volver al inicio</button></div>
+  </section>
+
+  <section id="requestsView" class="view content page hidden">
+    <div class="page-heading"><div><p class="eyebrow">TU ACTIVIDAD</p><h1>Mis solicitudes</h1><p class="lead">Consulta el estado de tus servicios y administra tus solicitudes.</p></div><button class="btn primary" data-view="home">Nueva solicitud</button></div>
+    <div class="tabs"><button class="active" data-tab="all">Todas</button><button data-tab="active">Activas</button><button data-tab="done">Finalizadas</button></div>
+    <div id="myRequests"></div>
+  </section>
+
+  <section id="providerView" class="view content page hidden">
+    <p class="eyebrow">ESPACIO DE PROVEEDOR</p><h1>Panel del proveedor</h1>
+    <p class="lead">Revisa la información antes de responder.</p>
     <div id="providerRequests"></div>
   </section>
 
-  <section id="adminView" class="view hidden">
-    <h2>Gestión de proveedores</h2>
-    <p>Aprueba, suspende o reactiva los perfiles de proveedores.</p>
-    <div id="adminProviders"></div>
+  <section id="adminView" class="view content page hidden">
+    <p class="eyebrow">ADMINISTRACIÓN</p><h1>Gestión de proveedores</h1>
+    <p class="lead">Revisa, aprueba y administra los perfiles de PETCARE.</p>
+    <div id="adminStats" class="stats"></div>
+    <div class="card"><div id="adminProviders"></div></div>
   </section>
 </main>
-<footer>PETCARE · Proyecto académico de Ingeniería de Software</footer>
 <script src="/app.js"></script>
 </body>
 </html>
